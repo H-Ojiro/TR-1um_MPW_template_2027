@@ -6,10 +6,10 @@
 schema_version: 1
 
 project:
-  name: "poc_alu4"
+  name: "poc_alu4_dup"
   title: "4-bit Registered ALU & Accumulator (TR-1um Reference)"
-  author: "OpenSUSI Template Maintainer"
-  github_user: "opensusi_poc"
+  author: "Hiroyasu Ojiro"
+  github_user: "H-Ojiro"
   slot_size: "1x1"
   description: "Reference digital core validating the OpenSUSI x Google GitHub-to-Silicon AI-Assisted Chip Design Platform on OpenSUSI TR-1um (1.0 um 2-Metal 5.0 V CMOS)."
 
@@ -22,10 +22,10 @@ pdk:
 design:
   # Flow mode: "rtl" (Verilog -> Yosys/OpenROAD -> Sign-Off) or "custom" (full-custom / analog GDSII -> Sign-Off)
   mode: "rtl"
-  top_module: "top"
+  top_module: "poc_alu4_dup"
   # MPW submission top cell name: must start with the active PDK top_cell_prefix
   # and match project.name (e.g. "tr_1um_<project_id>" for TR-1um)
-  top_cell: "tr_1um_poc_alu4"
+  top_cell: "tr_1um_poc_alu4_dup"
   rtl_files:
     - "rtl/top.v"
   constraints:
@@ -64,6 +64,6 @@ signoff:
     strict_ports: true
   mdp:
     enabled: true
-    file: "IP62_poc_alu4.gds"
+    file: "IP62_poc_alu4_dup.gds"
   sta:
     enabled: true

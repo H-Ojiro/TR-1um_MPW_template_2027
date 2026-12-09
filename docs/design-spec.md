@@ -4,7 +4,7 @@
 
 ## 1. Overview
 
-- **Design Name**: `poc_alu4` (`top`)
+- **Design Name**: `poc_alu4_dup` (`top`)
 - **Target Platform**: OpenSUSI × Google AI-Assisted Chip Design Platform
 - **Target PDK**: OpenSUSI **TR-1um** (`1.0 µm` CMOS, 2-Metal `M1`/`M2`, `5.0 V`, 16-pin `OSS_FRAME_GIO`, `2500 × 2500 µm` die)
 

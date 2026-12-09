@@ -1,10 +1,10 @@
 // =============================================================================
 // OpenSUSI x Google AI-Assisted Chip Design Platform — Reference PoC RTL
-// Module : top (4-bit Registered ALU & Accumulator)
+// Module : poc_alu4_dup (4-bit Registered ALU & Accumulator)
 // Target : OpenSUSI TR-1um (1.0 um 2-Metal 5.0 V CMOS)
 // =============================================================================
 
-module top (
+module poc_alu4_dup (
     input  wire       clk,
     input  wire       rst_n,
     input  wire       en,
@@ -39,3 +39,4 @@ module top (
     end
 
 endmodule
+
