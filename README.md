@@ -142,6 +142,22 @@ Because Gemini / Antigravity / Claude Code automatically loads [`AGENTS.md`](AGE
 - **Pattern C — Iterative PPA Optimization & Debugging**:
   > Inspect `output/reports/summary.json`, pipeline the critical path to improve estimated Fmax above 20 MHz (or reduce cell count below target), and verify that all sign-off gates PASS again.
 
+#### Useful Antigravity / Gemini Slash Commands (`/`)
+
+When using **Google Antigravity**, you can type `/` in the chat input to switch agent behavior according to your design phase (see [`docs/ai-design-guide.md`](docs/ai-design-guide.md) for details):
+
+| Command | Purpose | Recommended Chip Design Use Case |
+| :--- | :--- | :--- |
+| `/grill-me` | Resolve design decisions via interactive Q&A | Aligning on `docs/design-spec.md`, I/O pinout, and architecture before coding |
+| `/plan` | Build a careful step-by-step plan before execution | Planning multi-module RTL, testbenches, or floorplan/constraint changes |
+| `/boost` | Deep thinking, multi-perspective planning, and rigorous verification | Debugging stubborn STA timing violations, routing DRC, or LVS mismatches |
+| `/goal` | Run thoroughly and autonomously until the goal is achieved | Long-running / overnight RTL-to-GDSII sign-off & PPA optimization loops |
+| `/teamwork` | Coordinate multiple autonomous agents in parallel | Large designs splitting RTL, testbench, and verification work |
+| `/browser` | Browse the web or interact with web applications | Checking online datasheets, GitHub Actions logs, or MPW portal docs |
+| `/schedule` | Run recurring (cron) tasks or set a one-time timer | Periodic CI status checks or scheduled background workflows |
+| `/compact` | Summarize conversation history to free up context window | Long iterative P&R / DRC debugging sessions |
+| `/learn` | Persist corrections or solved setup knowledge for future runs | Recording project-specific design conventions or environment tips |
+
 ### 3.3 Sign-Off & MPW Submission
 
 Once your specification (`docs/design-spec.md`), reference materials (`reference/`), and RTL/constraints/testbench are ready:

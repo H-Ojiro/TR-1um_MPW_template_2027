@@ -31,3 +31,21 @@ This guide explains how designers collaborate with **Gemini / Antigravity** (or 
 - **Digital RTL Mode (`design.mode: "rtl"`, default)**: Synthesizable Verilog-2001 RTL (`rtl/top.v`) flows through `iverilog` → `Yosys` → TR-1um `TAP2` placement → `OpenROAD` GRT/DRT → `KLayout` full-chip GDSII + Strict LVS + MDP/IP62 + `OpenSTA`.
   - *(Optional / On-Demand HLS)* **Google XLS** (`v0.0.0-11466-gcce2140a2`) is also available inside `ghcr.io/opensusi/opensusi-eda:v0.5.0` when explicitly requested by the designer or AI agent to author DSLX and emit Verilog-2001 into `rtl/` (see [`.agents/skills/xls/SKILL.md`](../.agents/skills/xls/SKILL.md)).
 - **Custom / Analog / Mixed-Signal Mode (`design.mode: "custom"`)**: Place your full-chip GDSII (using official `OSS_FRAME*`) and LVS SPICE netlist under `custom/` (optionally with an `ngspice 45.2` batch testbench). See [`custom/README.md`](../custom/README.md) for details.
+
+---
+
+## 3. Antigravity / Gemini Slash Commands (`/`)
+
+When collaborating with **Gemini** inside **Google Antigravity**, type `/` in the chat box to select a workflow shortcut suited to your current design stage. (These are user-invoked chat shortcuts.)
+
+| Command | Behavior | Recommended Chip Design Usage |
+| :--- | :--- | :--- |
+| `/grill-me` | Interactive interview to resolve open design decisions | Clarifying `docs/design-spec.md`, pin assignments (14 signal pins on `OSS_FRAME_GIO`), and PPA trade-offs before writing RTL |
+| `/plan` | Step-by-step planning prior to making edits | Structuring multi-module RTL, self-checking testbenches, or major floorplan/SDC updates |
+| `/boost` | Deep reasoning, multi-perspective review, and rigorous verification | Diagnosing tough OpenROAD routing DRC, KLayout DRC/LVS mismatches, or STA timing closure |
+| `/goal` | Autonomous, thorough execution until the target goal is fully met | Long-running / overnight full 10-gate sign-off and iterative PPA optimization runs |
+| `/teamwork` | Multi-agent collaboration on larger projects | Dividing independent design, verification, and documentation tasks |
+| `/browser` | Web browsing, research, and web application interaction | Inspecting external datasheets, GitHub Actions CI logs, or OpenSUSI MPW portal pages |
+| `/schedule` | Recurring cron schedules or one-shot delayed timers | Automated periodic checks or scheduled follow-ups |
+| `/compact` | Compact and summarize conversation history | Freeing context window space during long P&R / DRC debugging sessions |
+| `/learn` | Persist user corrections or complex setup lessons for future tasks | Capturing project-specific conventions or repeatable environment fixes |
