@@ -15,7 +15,7 @@ This guide explains how designers collaborate with **Gemini / Antigravity** (or 
    ```bash
    bash flow/run_all.sh
    ```
-   Every push to GitHub triggers `.github/workflows/design-ci.yml` inside `ghcr.io/opensusi/opensusi-eda:v0.4.0`, running all 10 sign-off gates (`rtl_sim`, `synth`, `gl_sim`, `floorplan`, `route`, `precheck`, `drc`, `lvs`, `mdp_ip62`, `sta`) and uploading `GDSII_MDP` and `GDSII_drawing` artifacts.
+   Every push to GitHub triggers `.github/workflows/design-ci.yml` inside `ghcr.io/opensusi/opensusi-eda:v0.5.0`, running all 10 sign-off gates (`rtl_sim`, `synth`, `gl_sim`, `floorplan`, `route`, `precheck`, `drc`, `lvs`, `mdp_ip62`, `sta`) and uploading `GDSII_MDP` and `GDSII_drawing` artifacts.
 5. **Inspect Telemetry & Iterate**:
    - Inspect `output/reports/summary.json` for functional sim, cell count, core utilization, STA WNS/Fmax, wirelength, DRC, LVS, and IP62 status.
    - Iterate on RTL/constraints while keeping `flow/`, `scripts/`, `pdk/`, and `.github/` untouched.
@@ -29,4 +29,5 @@ This guide explains how designers collaborate with **Gemini / Antigravity** (or 
 `TR-1um_MPW_template_2027` supports two design modes on the exact same official `OpenSUSI/TR-1um` PDK and sign-off pipeline:
 
 - **Digital RTL Mode (`design.mode: "rtl"`, default)**: Synthesizable Verilog-2001 RTL (`rtl/top.v`) flows through `iverilog` → `Yosys` → TR-1um `TAP2` placement → `OpenROAD` GRT/DRT → `KLayout` full-chip GDSII + Strict LVS + MDP/IP62 + `OpenSTA`.
+  - *(Optional / On-Demand HLS)* **Google XLS** (`v0.0.0-11466-gcce2140a2`) is also available inside `ghcr.io/opensusi/opensusi-eda:v0.5.0` when explicitly requested by the designer or AI agent to author DSLX and emit Verilog-2001 into `rtl/` (see [`.agents/skills/xls/SKILL.md`](../.agents/skills/xls/SKILL.md)).
 - **Custom / Analog / Mixed-Signal Mode (`design.mode: "custom"`)**: Place your full-chip GDSII (using official `OSS_FRAME*`) and LVS SPICE netlist under `custom/` (optionally with an `ngspice 45.2` batch testbench). See [`custom/README.md`](../custom/README.md) for details.

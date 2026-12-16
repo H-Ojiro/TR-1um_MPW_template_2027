@@ -10,7 +10,8 @@ OpenSUSI × Google AI 支援チップ設計プラットフォーム（**TR-1um M
 - **対応設計モード**:
   - `design.mode: "rtl"` — デジタル RTL-to-GDSII（`iverilog` → `Yosys` → `OpenROAD` → `KLayout` 10-gate サインオフ）
   - `design.mode: "custom"` — フルカスタム / アナログ / ミックスドシグナル（`ngspice 45.2` + `KLayout` + 公式 `OSS_FRAME*`、[`custom/README.md`](custom/README.md) 参照）
-- **固定 EDA コンテナ**: `ghcr.io/opensusi/opensusi-eda:v0.4.0`（`OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST` と 1:1 整合）
+- **固定 EDA コンテナ**: `ghcr.io/opensusi/opensusi-eda:v0.5.0`（`OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST` と 1:1 整合）
+  - **Google XLS**（`v0.0.0-11466-gcce2140a2`、DSLX → IR → Verilog-2001 高位合成）を同梱しています。基本の設計・サインオフワークフローには含めず、設計者または AI エージェントの指示に応じてオンデマンドで利用します（詳細は [`.agents/skills/xls/SKILL.md`](.agents/skills/xls/SKILL.md) を参照）。
 
 ---
 
@@ -155,7 +156,7 @@ python3 scripts/package.py
      ```
    - **Docker コンテナ実行（`OpenSUSI-EDA-Container`：ローカル EDA 構築不要・本番同一環境）**:
      ```bash
-     docker run --rm --platform linux/amd64 -v "$PWD:/work" ghcr.io/opensusi/opensusi-eda:v0.4.0 bash flow/run_all.sh
+     docker run --rm --platform linux/amd64 -v "$PWD:/work" ghcr.io/opensusi/opensusi-eda:v0.5.0 bash flow/run_all.sh
      ```
    - **GitHub push → GitHub Actions CI 実行**:
      ```bash

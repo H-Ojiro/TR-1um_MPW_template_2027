@@ -10,7 +10,8 @@ Standardized **GitHub-to-Silicon** design repository template for the OpenSUSI �
 - **Supported Design Modes**:
   - `design.mode: "rtl"` — Digital RTL-to-GDSII (`iverilog` → `Yosys` → `OpenROAD` → `KLayout` 10-gate sign-off)
   - `design.mode: "custom"` — Full-Custom / Analog / Mixed-Signal (`ngspice 45.2` + `KLayout` with official `OSS_FRAME*`; see [`custom/README.md`](custom/README.md))
-- **Pinned EDA Container**: `ghcr.io/opensusi/opensusi-eda:v0.4.0` (aligned 1:1 with `OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`)
+- **Pinned EDA Container**: `ghcr.io/opensusi/opensusi-eda:v0.5.0` (aligned 1:1 with `OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`)
+  - Includes **Google XLS** (`v0.0.0-11466-gcce2140a2`, DSLX → IR → Verilog-2001) for **on-demand** HLS use when requested by the designer or AI agent (see [`.agents/skills/xls/SKILL.md`](.agents/skills/xls/SKILL.md); not part of the mandatory default sign-off flow).
 
 ---
 
@@ -152,7 +153,7 @@ Once your specification (`docs/design-spec.md`), reference materials (`reference
      ```
    - **Docker Container (`OpenSUSI-EDA-Container`, no local EDA install required)**:
      ```bash
-     docker run --rm --platform linux/amd64 -v "$PWD:/work" ghcr.io/opensusi/opensusi-eda:v0.4.0 bash flow/run_all.sh
+     docker run --rm --platform linux/amd64 -v "$PWD:/work" ghcr.io/opensusi/opensusi-eda:v0.5.0 bash flow/run_all.sh
      ```
    - **GitHub Actions CI**:
      ```bash
