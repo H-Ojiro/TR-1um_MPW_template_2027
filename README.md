@@ -152,6 +152,8 @@ When using **Google Antigravity**, you can type `/` in the chat input to switch 
 | `/plan` | Build a careful step-by-step plan before execution | Planning multi-module RTL, testbenches, or floorplan/constraint changes |
 | `/boost` | Deep thinking, multi-perspective planning, and rigorous verification | Debugging stubborn STA timing violations, routing DRC, or LVS mismatches |
 | `/goal` | Run thoroughly and autonomously until the goal is achieved | Long-running / overnight RTL-to-GDSII sign-off & PPA optimization loops |
+| `/run-workflow` | Execute or save Python-orchestrated [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/) (custom `/` commands) | Repeatable multi-stage or parallel pipelines (e.g., parallel PPA sweeps, structured spec/constraint reviews) |
+| `/swarm` | Native multi-agent [Swarm](https://antigravity.google/docs/swarm/) (Coordinator + isolated git-worktree Workers + adversarial Verifiers) | Large multi-module RTL + testbench development with independent `flow/run_all.sh` verification |
 | `/teamwork` | Coordinate multiple autonomous agents in parallel | Large designs splitting RTL, testbench, and verification work |
 | `/browser` | Browse the web or interact with web applications | Checking online datasheets, GitHub Actions logs, or MPW portal docs |
 | `/schedule` | Run recurring (cron) tasks or set a one-time timer | Periodic CI status checks or scheduled background workflows |

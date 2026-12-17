@@ -44,8 +44,16 @@ When collaborating with **Gemini** inside **Google Antigravity**, type `/` in th
 | `/plan` | Step-by-step planning prior to making edits | Structuring multi-module RTL, self-checking testbenches, or major floorplan/SDC updates |
 | `/boost` | Deep reasoning, multi-perspective review, and rigorous verification | Diagnosing tough OpenROAD routing DRC, KLayout DRC/LVS mismatches, or STA timing closure |
 | `/goal` | Autonomous, thorough execution until the target goal is fully met | Long-running / overnight full 10-gate sign-off and iterative PPA optimization runs |
+| `/run-workflow` | Run or save Python-orchestrated [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/) (`parallel()` / `pipeline()` + JSON Schema) as custom `/` commands | Repeatable multi-stage pipelines such as parallel PPA exploration across branches, multi-perspective spec/constraint reviews, or structured sign-off triage |
+| `/swarm` | Native multi-agent [Swarm](https://antigravity.google/docs/swarm/) (Coordinator + isolated git-worktree Workers + adversarial Verifiers on a shared message board) | Large multi-module RTL/testbench development or cross-component refactoring with explicit `bash flow/run_all.sh` verification criteria |
 | `/teamwork` | Multi-agent collaboration on larger projects | Dividing independent design, verification, and documentation tasks |
 | `/browser` | Web browsing, research, and web application interaction | Inspecting external datasheets, GitHub Actions CI logs, or OpenSUSI MPW portal pages |
 | `/schedule` | Recurring cron schedules or one-shot delayed timers | Automated periodic checks or scheduled follow-ups |
 | `/compact` | Compact and summarize conversation history | Freeing context window space during long P&R / DRC debugging sessions |
 | `/learn` | Persist user corrections or complex setup lessons for future tasks | Capturing project-specific conventions or repeatable environment fixes |
+
+### Choosing the Right Execution Mode
+
+- **Single-file edits / focused debugging**: Standard chat, `/plan`, or `/boost`.
+- **Repeatable structured pipelines & custom `/` commands**: [`/run-workflow` (Dynamic Workflows)](https://antigravity.google/docs/dynamic-workflows/) — ideal when orchestration itself is code (e.g., fanning out PPA variants in parallel branches and aggregating `output/reports/summary.json`).
+- **Large multi-module builds & adversarial verification**: [`/swarm`](https://antigravity.google/docs/swarm/) — specify concrete verification criteria in your prompt (such as `bash flow/run_all.sh` passing all 10 gates and `output/reports/summary.json` reporting `"overall_status": "PASS"`).

@@ -155,6 +155,8 @@ python3 scripts/package.py
 | `/plan` | 実行前に段階的な手順・計画を策定する | 複数モジュールの RTL 設計、テストベンチ設計、制約変更の事前計画 |
 | `/boost` | 深い思考・多角的な検討・厳密な検証を行う | 難易度の高い STA タイミング収束、配線 DRC・LVS 不一致の原因解析 |
 | `/goal` | 目標を達成するまで自律的・徹底的に進める | 長時間（夜間等）の RTL-to-GDSII サインオフ・PPA 最適化ループ |
+| `/run-workflow` | Python オーケストレーションによる [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/) の実行・保存（カスタム `/` コマンド作成） | 並列 PPA 探索や多視点スペック・制約レビューなどの再利用可能な定型パイプライン |
+| `/swarm` | ネイティブ・マルチエージェント [Swarm](https://antigravity.google/docs/swarm/)（Coordinator ＋ git worktree 分離 Worker ＋ 敵対的 Verifier） | 大規模マルチモジュール RTL・テストベンチ開発と独立した `flow/run_all.sh` 検証 |
 | `/teamwork` | 複数エージェントの連携で並列に作業を進める | RTL・テストベンチ・検証を分担する大規模設計 |
 | `/browser` | Web 検索・Web アプリ操作を行う | オンラインのデータシート確認、GitHub Actions ログ確認、MPW ポータル参照 |
 | `/schedule` | 定期実行（cron）やワンショットタイマーを設定する | CI 実行結果の定期確認などのバックグラウンド処理 |
