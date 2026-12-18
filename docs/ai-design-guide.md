@@ -57,3 +57,43 @@ When collaborating with **Gemini** inside **Google Antigravity**, type `/` in th
 - **Single-file edits / focused debugging**: Standard chat, `/plan`, or `/boost`.
 - **Repeatable structured pipelines & custom `/` commands**: [`/run-workflow` (Dynamic Workflows)](https://antigravity.google/docs/dynamic-workflows/) — ideal when orchestration itself is code (e.g., fanning out PPA variants in parallel branches and aggregating `output/reports/summary.json`).
 - **Large multi-module builds & adversarial verification**: [`/swarm`](https://antigravity.google/docs/swarm/) — specify concrete verification criteria in your prompt (such as `bash flow/run_all.sh` passing all 10 gates and `output/reports/summary.json` reporting `"overall_status": "PASS"`).
+
+---
+
+## 4. Hybrid Dynamic Workflows: Deterministic Python + Targeted `agent()` Calls
+
+A key strength of **Dynamic Workflows** (`/run-workflow`) for ASIC design is mixing **deterministic Python orchestration** with **targeted `agent()` calls** — getting the best of both worlds:
+
+- **Deterministic Python handles verification & control flow**: executes `bash flow/run_all.sh`, parses `output/reports/summary.json` for all 10 gates and PPA metrics, extracts only the failing log tail (keeping the LLM context clean), enforces hard retry/iteration bounds, and compares PPA metrics across parallel candidate branches.
+- **Targeted `agent()` calls handle creative engineering**: RTL/constraint/testbench authoring, root-cause diagnosis of DRC/LVS/STA failures, and structured fixes returned with JSON Schema outputs.
+
+### Example Pattern: Bounded Sign-Off & PPA Triage Loop
+
+```python
+# Conceptual Dynamic Workflow pattern (deterministic Python + targeted agent() calls)
+import json, subprocess
+from pathlib import Path
+
+MAX_ITERS = 4
+for attempt in range(1, MAX_ITERS + 1):
+    # 1. Deterministic sign-off gate (never delegated to LLM judgement)
+    rc = subprocess.run(["bash", "flow/run_all.sh"]).returncode
+    summary = json.loads(Path("output/reports/summary.json").read_text())
+    if rc == 0 and summary.get("overall_status") == "PASS":
+        break
+
+    # 2. Slice only the failing gate + compact log excerpt for clean agent context
+    failed_gates = [g for g, st in summary.get("checks", {}).items() if st != "PASS"]
+    excerpt = "\n".join(Path("output/logs/signoff.log").read_text().splitlines()[-60:]) if Path("output/logs/signoff.log").exists() else ""
+
+    # 3. Targeted agent() call scoped strictly to designer workspace files
+    agent(
+        prompt=(
+            f"Attempt {attempt}/{MAX_ITERS}. Failing gates: {failed_gates}.\n"
+            f"Metrics: {summary.get('metrics')}.\nLog excerpt:\n{excerpt}\n"
+            "Fix only rtl/, constraints/, or verification/testbench/ and stop."
+        )
+    )
+```
+
+For parallel PPA exploration (e.g., comparing pipeline depths or `design.floorplan` row settings), combine `parallel(..., workspace="branch")` with deterministic Python ranking over each branch's `output/reports/summary.json` (`stdcell_count`, `utilization_pct`, `sta_wns_ns`, `est_fmax_mhz`).

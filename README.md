@@ -152,7 +152,7 @@ When using **Google Antigravity**, you can type `/` in the chat input to switch 
 | `/plan` | Build a careful step-by-step plan before execution | Planning multi-module RTL, testbenches, or floorplan/constraint changes |
 | `/boost` | Deep thinking, multi-perspective planning, and rigorous verification | Debugging stubborn STA timing violations, routing DRC, or LVS mismatches |
 | `/goal` | Run thoroughly and autonomously until the goal is achieved | Long-running / overnight RTL-to-GDSII sign-off & PPA optimization loops |
-| `/run-workflow` | Execute or save Python-orchestrated [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/) (custom `/` commands) | Repeatable multi-stage or parallel pipelines (e.g., parallel PPA sweeps, structured spec/constraint reviews) |
+| `/run-workflow` | Execute or save Python-orchestrated [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/) (custom `/` commands) | Mixing deterministic Python (`flow/run_all.sh` + `summary.json` gating) with targeted `agent()` calls for bounded sign-off loops or parallel PPA sweeps (see [`docs/ai-design-guide.md`](docs/ai-design-guide.md#4-hybrid-dynamic-workflows-deterministic-python--targeted-agent-calls)) |
 | `/swarm` | Native multi-agent [Swarm](https://antigravity.google/docs/swarm/) (Coordinator + isolated git-worktree Workers + adversarial Verifiers) | Large multi-module RTL + testbench development with independent `flow/run_all.sh` verification |
 | `/teamwork` | Coordinate multiple autonomous agents in parallel | Large designs splitting RTL, testbench, and verification work |
 | `/browser` | Browse the web or interact with web applications | Checking online datasheets, GitHub Actions logs, or MPW portal docs |
@@ -193,3 +193,28 @@ Once your specification (`docs/design-spec.md`), reference materials (`reference
 3. **Inspect & Submit to the TR-1um MPW Shuttle**:
    - Optionally open `output/gds/<top_cell>.gds` in KLayout GUI for visual inspection.
    - **Method 1 (Default)**: Copy your passing GitHub Actions Run URL (`https://github.com/<owner>/<repo>/actions/runs/<run_id>`) containing `GDSII_MDP` / `GDSII_drawing` and submit it with your confirmed order at **`https://www.opensusi.org/mpw-submission`** into `OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`.
+
+### 3.4 Optional: Running CI & AI Design on Your Own GCP Project / Self-Hosted Runner
+
+Users or organizations with their own **Google Cloud (GCP) / Gemini** license can run both `design.mode: "rtl"` and `design.mode: "custom"` flows on their own GCP compute resources without modifying the fixed CI workflow:
+
+- **Switch GitHub Actions CI to Your Own GCP Self-Hosted Runner (`vars.EDA_RUNNER`)**:
+  - Both jobs (`validate` and `eda-signoff`) in [`.github/workflows/design-ci.yml`](.github/workflows/design-ci.yml) use `runs-on: ${{ vars.EDA_RUNNER || 'ubuntu-24.04' }}`.
+  - When `EDA_RUNNER` is unset (default), CI runs on standard GitHub-hosted `ubuntu-24.04`.
+  - To run CI on your own GCE VM / ephemeral GCP runner (with Docker installed and `ghcr.io/opensusi/opensusi-eda:v0.5.0` pre-pulled for fast startup), register a self-hosted runner on your repository and add a repository variable under **Settings → Secrets and variables → Actions → Variables**:
+    - `EDA_RUNNER` = `<your-runner-label>` (e.g. `my-gcp-eda`)
+  - The same passing GitHub Actions Run URL (`GDSII_MDP` / `GDSII_drawing`) can be submitted directly via the OpenSUSI MPW Portal (`custom_url`).
+
+- **Run `agy` CLI + EDA Flow Directly on Your Own GCP VM (Keyless ADC)**:
+  ```bash
+  docker run --rm -it \
+    --add-host=metadata.google.internal:169.254.169.254 \
+    -e AGY_ADC_AUTH=true \
+    -e GOOGLE_CLOUD_PROJECT="<YOUR_GCP_PROJECT_ID>" \
+    -e GOOGLE_CLOUD_QUOTA_PROJECT="<YOUR_GCP_PROJECT_ID>" \
+    -e GOOGLE_CLOUD_LOCATION=global \
+    -v "$PWD:/work" -w /work \
+    ghcr.io/opensusi/opensusi-eda:v0.5.0 \
+    bash
+  # Inside the container: run `agy` for RTL or `custom/` design, then verify with `bash flow/run_all.sh`
+  ```

@@ -28,7 +28,7 @@ jobs:
   # 1. Template Governance & Schema Validation
   # ----------------------------------------------------------------------------
   validate:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.EDA_RUNNER || 'ubuntu-24.04' }}
     outputs:
       project_id: ${{ steps.cfg.outputs.project_id }}
       top_module: ${{ steps.cfg.outputs.top_module }}
@@ -72,7 +72,7 @@ jobs:
   # 2. Full 10-Gate EDA Sign-Off & Submission Artifacts (Pinned v0.5.0 Container)
   # ----------------------------------------------------------------------------
   eda-signoff:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ vars.EDA_RUNNER || 'ubuntu-24.04' }}
     needs: validate
     permissions:
       contents: read

@@ -155,7 +155,7 @@ python3 scripts/package.py
 | `/plan` | 実行前に段階的な手順・計画を策定する | 複数モジュールの RTL 設計、テストベンチ設計、制約変更の事前計画 |
 | `/boost` | 深い思考・多角的な検討・厳密な検証を行う | 難易度の高い STA タイミング収束、配線 DRC・LVS 不一致の原因解析 |
 | `/goal` | 目標を達成するまで自律的・徹底的に進める | 長時間（夜間等）の RTL-to-GDSII サインオフ・PPA 最適化ループ |
-| `/run-workflow` | Python オーケストレーションによる [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/) の実行・保存（カスタム `/` コマンド作成） | 並列 PPA 探索や多視点スペック・制約レビューなどの再利用可能な定型パイプライン |
+| `/run-workflow` | Python オーケストレーションによる [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/) の実行・保存（カスタム `/` コマンド作成） | 決定的 Python（`flow/run_all.sh`・`summary.json` 判定・ログ抜粋）× ピンポイントな `agent()` 呼び出しによるサインオフ反復や並列 PPA 探索（[`docs/ai-design-guide.md`](docs/ai-design-guide.md#4-hybrid-dynamic-workflows-deterministic-python--targeted-agent-calls) 参照） |
 | `/swarm` | ネイティブ・マルチエージェント [Swarm](https://antigravity.google/docs/swarm/)（Coordinator ＋ git worktree 分離 Worker ＋ 敵対的 Verifier） | 大規模マルチモジュール RTL・テストベンチ開発と独立した `flow/run_all.sh` 検証 |
 | `/teamwork` | 複数エージェントの連携で並列に作業を進める | RTL・テストベンチ・検証を分担する大規模設計 |
 | `/browser` | Web 検索・Web アプリ操作を行う | オンラインのデータシート確認、GitHub Actions ログ確認、MPW ポータル参照 |
@@ -197,3 +197,28 @@ python3 scripts/package.py
 3. **最終確認と TR-1um MPW シャトルへの提出**:
    - 必要に応じて KLayout GUI で `output/gds/<top_cell>.gds` を目視確認します。
    - **Method 1（標準）**: パスした GitHub Actions Run URL（`https://github.com/<owner>/<repo>/actions/runs/<run_id>`、`GDSII_MDP` / `GDSII_drawing` を含む）をコピーし、確定注文のリンクから **`https://www.opensusi.org/mpw-submission`** 経由で `OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST` へ提出します。
+
+### 3.4 任意：個人・自社 GCP プロジェクト / セルフホスト Runner での実行
+
+ご自身の **Google Cloud (GCP) / Gemini ライセンス** をお持ちの設計者・研究室・企業は、固定 CI ワークフローを書き換えることなく、ご自身の GCP リソース上で `design.mode: "rtl"` および `design.mode: "custom"` の両方を実行できます。
+
+- **GitHub Actions CI を個人・自社 GCP Runner へ切り替える（`vars.EDA_RUNNER`）**:
+  - [`.github/workflows/design-ci.yml`](.github/workflows/design-ci.yml) の全ジョブ（`validate` / `eda-signoff`）は `runs-on: ${{ vars.EDA_RUNNER || 'ubuntu-24.04' }}` に対応しています。
+  - `EDA_RUNNER` 未設定時（デフォルト）は通常の GitHub-hosted `ubuntu-24.04` で動作します。
+  - 個人・自社の GCE VM（Docker 導入済み・`ghcr.io/opensusi/opensusi-eda:v0.5.0` を事前 pull しておくと高速起動）にセルフホストランナーを登録し、リポジトリの **Settings → Secrets and variables → Actions → Variables** に以下を設定するだけで、そのままご自身の GCP Runner で Sign-off が実行されます：
+    - `EDA_RUNNER` = `<任意のランナーラベル>`（例：`my-gcp-eda`）
+  - 完了した GitHub Actions Run URL（`GDSII_MDP` / `GDSII_drawing`）は通常どおり OpenSUSI MPW Portal（`custom_url`）から提出できます。
+
+- **個人 GCP VM 上で `agy` CLI ＋ EDA フローを直接実行する（Keyless ADC）**:
+  ```bash
+  docker run --rm -it \
+    --add-host=metadata.google.internal:169.254.169.254 \
+    -e AGY_ADC_AUTH=true \
+    -e GOOGLE_CLOUD_PROJECT="<YOUR_GCP_PROJECT_ID>" \
+    -e GOOGLE_CLOUD_QUOTA_PROJECT="<YOUR_GCP_PROJECT_ID>" \
+    -e GOOGLE_CLOUD_LOCATION=global \
+    -v "$PWD:/work" -w /work \
+    ghcr.io/opensusi/opensusi-eda:v0.5.0 \
+    bash
+  # コンテナ内で `agy` による RTL / `custom/` 設計を行い、`bash flow/run_all.sh` で検証できます
+  ```
