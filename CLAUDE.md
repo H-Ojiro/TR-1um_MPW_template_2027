@@ -20,6 +20,7 @@
      - `.agents/skills/openroad/SKILL.md`
      - `.agents/skills/klayout/SKILL.md`
      - `.agents/skills/shuttle-signoff/SKILL.md`
+     - `.agents/skills/xls/SKILL.md` *(on-demand only — use when instructed)*
 
 2. **Allowed Modification Scope**:
    - `rtl/*.v`
@@ -42,7 +43,7 @@ Execute this closed-loop workflow until all required gates PASS and PPA targets 
    ```bash
    bash flow/run_all.sh
    ```
-   *(If local EDA tools are not installed, run inside the pinned container: `docker run --rm --platform linux/amd64 -v "$PWD:/work" ghcr.io/opensusi/opensusi-eda:v0.4.0 bash flow/run_all.sh`.)*
+   *(If local EDA tools are not installed, run inside the pinned container: `docker run --rm --platform linux/amd64 -v "$PWD:/work" ghcr.io/opensusi/opensusi-eda:v0.5.0 bash flow/run_all.sh`.)*
 4. **Inspect Telemetry**: Read `output/reports/summary.json` and confirm `"overall_status": "PASS"`, `fill1_count == 0`, `klayout_drc_errors == 0`, `lvs_match == true`, `ip62_drc_errors == 0`, and (for `mode: "rtl"`) `openroad_drc == 0`, `sta_wns_ns >= 0.0`, `utilization_pct <= max_utilization_pct`.
 5. **Targeted Iteration**: On any failure, inspect the corresponding log in `output/logs/` (`rtl_sim.log`, `gl_sim.log`, `route.log`, `drc.log`, `lvs.log`, `sta.log`), fix the root cause in the designer workspace, and re-run until PASS.
 6. **MPW Ready**: Run `python3 scripts/validate.py --stage post` and `python3 scripts/package.py`, then push to GitHub so `.github/workflows/design-ci.yml` publishes `GDSII_MDP` & `GDSII_drawing` artifacts for MPW Portal submission.

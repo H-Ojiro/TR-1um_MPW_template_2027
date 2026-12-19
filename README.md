@@ -10,7 +10,8 @@ Standardized **GitHub-to-Silicon** design repository template for the OpenSUSI �
 - **Supported Design Modes**:
   - `design.mode: "rtl"` — Digital RTL-to-GDSII (`iverilog` → `Yosys` → `OpenROAD` → `KLayout` 10-gate sign-off)
   - `design.mode: "custom"` — Full-Custom / Analog / Mixed-Signal (`ngspice 45.2` + `KLayout` with official `OSS_FRAME*`; see [`custom/README.md`](custom/README.md))
-- **Pinned EDA Container**: `ghcr.io/opensusi/opensusi-eda:v0.4.0` (aligned 1:1 with `OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`)
+- **Pinned EDA Container**: `ghcr.io/opensusi/opensusi-eda:v0.5.0` (aligned 1:1 with `OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`)
+  - Includes **Google XLS** (`v0.0.0-11466-gcce2140a2`, DSLX → IR → Verilog-2001) for **on-demand** HLS use when requested by the designer or AI agent (see [`.agents/skills/xls/SKILL.md`](.agents/skills/xls/SKILL.md); not part of the mandatory default sign-off flow).
 
 ---
 
@@ -141,6 +142,24 @@ Because Gemini / Antigravity / Claude Code automatically loads [`AGENTS.md`](AGE
 - **Pattern C — Iterative PPA Optimization & Debugging**:
   > Inspect `output/reports/summary.json`, pipeline the critical path to improve estimated Fmax above 20 MHz (or reduce cell count below target), and verify that all sign-off gates PASS again.
 
+#### Useful Antigravity / Gemini Slash Commands (`/`)
+
+When using **Google Antigravity**, you can type `/` in the chat input to switch agent behavior according to your design phase (see [`docs/ai-design-guide.md`](docs/ai-design-guide.md) for details):
+
+| Command | Purpose | Recommended Chip Design Use Case |
+| :--- | :--- | :--- |
+| `/grill-me` | Resolve design decisions via interactive Q&A | Aligning on `docs/design-spec.md`, I/O pinout, and architecture before coding |
+| `/plan` | Build a careful step-by-step plan before execution | Planning multi-module RTL, testbenches, or floorplan/constraint changes |
+| `/boost` | Deep thinking, multi-perspective planning, and rigorous verification | Debugging stubborn STA timing violations, routing DRC, or LVS mismatches |
+| `/goal` | Run thoroughly and autonomously until the goal is achieved | Long-running / overnight RTL-to-GDSII sign-off & PPA optimization loops |
+| `/run-workflow` | Execute or save Python-orchestrated [Dynamic Workflows](https://antigravity.google/docs/dynamic-workflows/) (custom `/` commands) | Mixing deterministic Python (`flow/run_all.sh` + `summary.json` gating) with targeted `agent()` calls for bounded sign-off loops or parallel PPA sweeps (see [`docs/ai-design-guide.md`](docs/ai-design-guide.md#4-hybrid-dynamic-workflows-deterministic-python--targeted-agent-calls)) |
+| `/swarm` | Native multi-agent [Swarm](https://antigravity.google/docs/swarm/) (Coordinator + isolated git-worktree Workers + adversarial Verifiers) | Large multi-module RTL + testbench development with independent `flow/run_all.sh` verification |
+| `/teamwork` | Coordinate multiple autonomous agents in parallel | Large designs splitting RTL, testbench, and verification work |
+| `/browser` | Browse the web or interact with web applications | Checking online datasheets, GitHub Actions logs, or MPW portal docs |
+| `/schedule` | Run recurring (cron) tasks or set a one-time timer | Periodic CI status checks or scheduled background workflows |
+| `/compact` | Summarize conversation history to free up context window | Long iterative P&R / DRC debugging sessions |
+| `/learn` | Persist corrections or solved setup knowledge for future runs | Recording project-specific design conventions or environment tips |
+
 ### 3.3 Sign-Off & MPW Submission
 
 Once your specification (`docs/design-spec.md`), reference materials (`reference/`), and RTL/constraints/testbench are ready:
@@ -152,7 +171,7 @@ Once your specification (`docs/design-spec.md`), reference materials (`reference
      ```
    - **Docker Container (`OpenSUSI-EDA-Container`, no local EDA install required)**:
      ```bash
-     docker run --rm --platform linux/amd64 -v "$PWD:/work" ghcr.io/opensusi/opensusi-eda:v0.4.0 bash flow/run_all.sh
+     docker run --rm --platform linux/amd64 -v "$PWD:/work" ghcr.io/opensusi/opensusi-eda:v0.5.0 bash flow/run_all.sh
      ```
    - **GitHub Actions CI**:
      ```bash
@@ -174,3 +193,28 @@ Once your specification (`docs/design-spec.md`), reference materials (`reference
 3. **Inspect & Submit to the TR-1um MPW Shuttle**:
    - Optionally open `output/gds/<top_cell>.gds` in KLayout GUI for visual inspection.
    - **Method 1 (Default)**: Copy your passing GitHub Actions Run URL (`https://github.com/<owner>/<repo>/actions/runs/<run_id>`) containing `GDSII_MDP` / `GDSII_drawing` and submit it with your confirmed order at **`https://www.opensusi.org/mpw-submission`** into `OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`.
+
+### 3.4 Optional: Running CI & AI Design on Your Own GCP Project / Self-Hosted Runner
+
+Users or organizations with their own **Google Cloud (GCP) / Gemini** license can run both `design.mode: "rtl"` and `design.mode: "custom"` flows on their own GCP compute resources without modifying the fixed CI workflow:
+
+- **Switch GitHub Actions CI to Your Own GCP Self-Hosted Runner (`vars.EDA_RUNNER`)**:
+  - Both jobs (`validate` and `eda-signoff`) in [`.github/workflows/design-ci.yml`](.github/workflows/design-ci.yml) use `runs-on: ${{ vars.EDA_RUNNER || 'ubuntu-24.04' }}`.
+  - When `EDA_RUNNER` is unset (default), CI runs on standard GitHub-hosted `ubuntu-24.04`.
+  - To run CI on your own GCE VM / ephemeral GCP runner (with Docker installed and `ghcr.io/opensusi/opensusi-eda:v0.5.0` pre-pulled for fast startup), register a self-hosted runner on your repository and add a repository variable under **Settings → Secrets and variables → Actions → Variables**:
+    - `EDA_RUNNER` = `<your-runner-label>` (e.g. `my-gcp-eda`)
+  - The same passing GitHub Actions Run URL (`GDSII_MDP` / `GDSII_drawing`) can be submitted directly via the OpenSUSI MPW Portal (`custom_url`).
+
+- **Run `agy` CLI + EDA Flow Directly on Your Own GCP VM (Keyless ADC)**:
+  ```bash
+  docker run --rm -it \
+    --add-host=metadata.google.internal:169.254.169.254 \
+    -e AGY_ADC_AUTH=true \
+    -e GOOGLE_CLOUD_PROJECT="<YOUR_GCP_PROJECT_ID>" \
+    -e GOOGLE_CLOUD_QUOTA_PROJECT="<YOUR_GCP_PROJECT_ID>" \
+    -e GOOGLE_CLOUD_LOCATION=global \
+    -v "$PWD:/work" -w /work \
+    ghcr.io/opensusi/opensusi-eda:v0.5.0 \
+    bash
+  # Inside the container: run `agy` for RTL or `custom/` design, then verify with `bash flow/run_all.sh`
+  ```

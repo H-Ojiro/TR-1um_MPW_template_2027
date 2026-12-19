@@ -34,7 +34,7 @@ pdk/
 
 ## 3. GitHub Actions CI
 
-- [`.github/workflows/design-ci.yml`](../.github/workflows/design-ci.yml) automatically checks out `pdk/tr1um` with `submodules: recursive` and verifies pinned tool/PDK compatibility inside `ghcr.io/opensusi/opensusi-eda:v0.4.0`.
+- [`.github/workflows/design-ci.yml`](../.github/workflows/design-ci.yml) automatically checks out `pdk/tr1um` with `submodules: recursive` and verifies pinned tool/PDK compatibility inside `ghcr.io/opensusi/opensusi-eda:v0.5.0`.
 
 ---
 

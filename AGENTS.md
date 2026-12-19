@@ -1,6 +1,6 @@
 # AGENTS.md — Common AI Agent Contract (OpenSUSI AI-Assisted Chip Design Platform)
 
-This repository follows the standardized **OpenSUSI × Google AI-Assisted Chip Design Platform** template (`TR-1um_MPW_template_2027`), aligned 1:1 with the **OpenSUSI Aggregation Site** (`OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`) on `ghcr.io/opensusi/opensusi-eda:v0.4.0`. All AI coding agents (Antigravity, Gemini, CLI agents, etc.) MUST obey the governance policy, tool skills, and verification loop defined below.
+This repository follows the standardized **OpenSUSI × Google AI-Assisted Chip Design Platform** template (`TR-1um_MPW_template_2027`), aligned 1:1 with the **OpenSUSI Aggregation Site** (`OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`) on `ghcr.io/opensusi/opensusi-eda:v0.5.0`. All AI coding agents (Antigravity, Gemini, CLI agents, etc.) MUST obey the governance policy, tool skills, and verification loop defined below.
 
 ---
 
@@ -37,6 +37,7 @@ Consult `tools/versions.yaml` and the modular skills under `.agents/skills/` (ke
 - `.agents/skills/openroad/SKILL.md` — Floorplan, Global/Detailed Route, STA (`wns_ns >= 0.0`), routing congestion/DRC triage.
 - `.agents/skills/klayout/SKILL.md` — DEF→GDS assembly, DRC/LVS/MDP/IP62 sign-off & violation report debugging.
 - `.agents/skills/shuttle-signoff/SKILL.md` — End-to-end `flow/run_all.sh` execution and GitHub Actions (`GDSII_MDP` / `custom_url`) submission criteria.
+- `.agents/skills/xls/SKILL.md` — *(On-demand only)* Google XLS (`DSLX` → IR → opt → equivalence check → Verilog-2001 codegen) workflow; use only when requested by the user or design spec.
 
 ---
 

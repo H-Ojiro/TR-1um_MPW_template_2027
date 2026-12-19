@@ -24,7 +24,7 @@ design:
 
 ## 3. Automated Sign-Off & Wix / Portal Submission (`custom_url`)
 
-Push to GitHub (or run `bash flow/run_all.sh` locally inside `ghcr.io/opensusi/opensusi-eda:v0.4.0`):
+Push to GitHub (or run `bash flow/run_all.sh` locally inside `ghcr.io/opensusi/opensusi-eda:v0.5.0`):
 1. If `tb_spice` is specified, `ngspice -b` runs automatically (`output/logs/analog_sim.log`).
 2. `flow/signoff.sh` runs **MPW Precheck (`FILL1=0`, official `OSS_FRAME*`) → KLayout Full-Chip DRC (`0`) → KLayout Strict LVS (`Match`) → MDP & IP62 Mask DRC (`0`)**.
 3. `.github/workflows/design-ci.yml` automatically uploads:
