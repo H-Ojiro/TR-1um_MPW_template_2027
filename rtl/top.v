@@ -39,4 +39,3 @@ module top (
     end
 
 endmodule
-
