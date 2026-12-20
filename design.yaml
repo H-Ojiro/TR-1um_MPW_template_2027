@@ -22,7 +22,7 @@ pdk:
 design:
   # Flow mode: "rtl" (Verilog -> Yosys/OpenROAD -> Sign-Off) or "custom" (full-custom / analog GDSII -> Sign-Off)
   mode: "rtl"
-  top_module: "poc_alu4_dup"
+  top_module: "top"
   # MPW submission top cell name: must start with the active PDK top_cell_prefix
   # and match project.name (e.g. "tr_1um_<project_id>" for TR-1um)
   top_cell: "tr_1um_poc_alu4_dup"

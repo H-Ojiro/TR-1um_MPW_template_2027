@@ -14,7 +14,7 @@ module tb_top;
     integer    errors;
     integer    tests;
 
-    poc_alu4_dup dut (
+    top dut (
         .clk      (clk),
         .rst_n    (rst_n),
         .en       (en),
