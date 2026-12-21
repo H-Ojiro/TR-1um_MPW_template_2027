@@ -12,8 +12,8 @@ flow_driver: "tr1um_2m"
 upstream:
   canonical_repo: "https://github.com/OpenSUSI/TR-1um.git"
   repo: "https://github.com/OpenSUSI/TR-1um.git"
-  ref: "v2.2701.0"
-  commit: "8b6256e69ba39d26ac042ab1aa810c9955b7ce84"
+  ref: "v2.2701.1"
+  commit: "79d27a16af76cb7105583babac93e848db430d0b"
   dir: "libs.tech"
 
 technology:
@@ -69,7 +69,7 @@ views:
   dffe_map: "pdk/profiles/tr1um_collateral/openroad/dffe_map.v"
   abc_constr: "pdk/profiles/tr1um_collateral/openroad/abc.constr"
   # Official TR-1um padframe library (libs.tech/)
-  frame_gds: "pdk/tr1um/libs.tech/klayout/libraries/TR-1um_frame_25x25.gds"
+  frame_gds: "pdk/tr1um/libs.tech/klayout/tr1um-libraries/TR-1um_frame_25x25.gds"
 
 signoff:
   drc_mode: "tr1um"
