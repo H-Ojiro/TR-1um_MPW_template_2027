@@ -1,6 +1,6 @@
 # AGENTS.md — Common AI Agent Contract (OpenSUSI AI-Assisted Chip Design Platform)
 
-This repository follows the standardized **OpenSUSI × Google AI-Assisted Chip Design Platform** template (`TR-1um_MPW_template_2027`), aligned 1:1 with the **OpenSUSI Aggregation Site** (`OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`) on `ghcr.io/opensusi/opensusi-eda:v0.5.0`. All AI coding agents (Antigravity, Gemini, CLI agents, etc.) MUST obey the governance policy, tool skills, and verification loop defined below.
+This repository follows the standardized **OpenSUSI × Google AI-Assisted Chip Design Platform** template (`TR-1um_MPW_template_2027`), aligned 1:1 with the **OpenSUSI Aggregation Site** (`OpenSUSI/OpenSUSI_AI_MPW_TR2027_TEST`) on `ghcr.io/opensusi/opensusi-eda:v0.5.0`. All AI coding agents (Antigravity, Gemini, Claude Code, OpenAI Codex / GPT-6.3 Astra, CLI agents, etc.) MUST obey the governance policy, tool skills, and verification loop defined below.
 
 ---
 
@@ -12,7 +12,7 @@ Per OpenSUSI MPW submission rules, certain paths are **Prefix (Fixed / Platform-
 | :--- | :--- | :--- |
 | Top-level folder structure | **Prefix (Fixed)** | Do NOT rename, remove, or reorganize standard folders |
 | `AGENTS.md`, `GEMINI.md`, `CLAUDE.md` | **Prefix (Fixed)** | Read-only for chip designers / design agents |
-| `tools/versions.yaml`, `.agents/skills/`, `.claude/skills` | **Prefix (Fixed)** | Pinned container/tool/PDK versions & skills (do NOT modify) |
+| `tools/versions.yaml`, `.agents/skills/`, `.claude/skills`, `.codex/` | **Prefix (Fixed)** | Pinned container/tool/PDK versions, skills & agent config (do NOT modify) |
 | `design.yaml` | **Prefix (Schema Fixed)** | Edit project/design values (incl. optional `design.floorplan` overrides) only; never break required keys or weaken `signoff.*` |
 | `.github/` | **Prefix (Fixed)** | Do NOT modify CI/CD or sign-off gate workflows |
 | `flow/`, `scripts/`, `pdk/` | **Platform-Managed** | Do NOT alter sign-off rules or bypass DRC/LVS/Precheck |

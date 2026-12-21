@@ -26,6 +26,8 @@ TR-1um_MPW_template_2027/
 ├── AGENTS.md                 # AI エージェント共通契約 (Prefix / 固定)
 ├── GEMINI.md                 # Gemini / Vertex AI 専用インストラクション (Prefix / 固定)
 ├── CLAUDE.md                 # Claude Code 用インストラクション (AGENTS.md 継承 / 固定)
+├── .codex/
+│   └── config.toml           # OpenAI Codex / GPT-6.3 Astra 用プロジェクト設定 (Prefix / 固定)
 ├── design.yaml               # プロジェクト・PDK・PPA 目標・CI 統合設定 (Prefix スキーマ固定)
 ├── pdk/                      # 公式 TR-1um PDK (Git Submodule) + アダプタプロファイル
 │   ├── README.md             # TR-1um PDK ポリシー & Git Submodule ガイド
@@ -74,7 +76,7 @@ TR-1um_MPW_template_2027/
 | 項目 | ポリシー |
 | :--- | :--- |
 | フォルダ構成 | **Prefix（固定）** |
-| `GEMINI.md` / `CLAUDE.md` / `AGENTS.md` | **Prefix（固定）** |
+| `GEMINI.md` / `CLAUDE.md` / `AGENTS.md` / `.codex/` | **Prefix（固定）** |
 | `design.yaml` | **Prefix（スキーマ固定・値のみ編集可）** |
 | `.github/` | **Prefix（固定）** |
 | `output/` | **Prefix（GCP / CI 管理）** |
@@ -132,9 +134,17 @@ python3 scripts/package.py
    - [`docs/design-spec.md`](docs/design-spec.md): 設計したい回路の機能仕様、ピン配置、受け入れ条件を記述します（日本語・英語どちらでも可）。
    - [`reference/`](reference/README.md): *(任意)* 参考論文、データシート、ブロック図、プロトコル仕様、期待値ベクタなどの参考資料を配置します。
 
-### 3.2 Gemini / Antigravity への伝え方（パターン A / B / C）
+### 3.2 Gemini / Antigravity / Claude Code / Codex への伝え方（パターン A / B / C）
 
-このリポジトリを開くと、Gemini / Antigravity / Claude Code は [`AGENTS.md`](AGENTS.md)・[`GEMINI.md`](GEMINI.md)・[`CLAUDE.md`](CLAUDE.md)（および `.agents/skills/`・`.claude/skills`）を自動的に読み込みます。そのため、EDA フローの手順や DRC/LVS ルール、編集禁止ルールを毎回プロンプトに書く必要はありません。
+このリポジトリを開くと、Gemini / Antigravity / Claude Code / OpenAI Codex（`gpt-6.3-astra`）は [`AGENTS.md`](AGENTS.md)・[`GEMINI.md`](GEMINI.md)・[`CLAUDE.md`](CLAUDE.md)・[`.codex/config.toml`](.codex/config.toml) および `.agents/skills/`（`.claude/skills`）を自動的に読み込みます。そのため、EDA フローの手順や DRC/LVS ルール、編集禁止ルールを毎回プロンプトに書く必要はありません。
+
+- **OpenAI Codex（`gpt-6.3-astra`）の起動例**:
+  ```bash
+  # .codex/config.toml（model = "gpt-6.3-astra"）・AGENTS.md・.agents/skills/ を自動読み込み
+  codex
+  # 長時間の自律サインオフ・PPA 最適化ループを行う場合（persistent モード）:
+  codex -m gpt-6.3-astra -c model_reasoning_effort=persistent
+  ```
 
 - **パターン A — `docs/design-spec.md` を書いてから一気に実装・サインオフさせる（基本）**:
   > `docs/design-spec.md` と `reference/` の資料をもとに、現在の PDK 向けに `rtl/top.v`・`constraints/pin_order.cfg`・`constraints/timing.sdc`・`verification/testbench/tb_top.v` を実装し、`flow/run_all.sh` で全ゲート（RTL/GL Sim・P&R・Precheck・DRC・LVS・STA）が PASS するまで仕上げてください。

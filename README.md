@@ -26,6 +26,8 @@ TR-1um_MPW_template_2027/
 ├── AGENTS.md                 # AI Agent common contract (Prefix / Fixed)
 ├── GEMINI.md                 # Gemini / Vertex AI specific instructions (Prefix / Fixed)
 ├── CLAUDE.md                 # Claude Code instructions importing AGENTS.md (Prefix / Fixed)
+├── .codex/
+│   └── config.toml           # OpenAI Codex / GPT-6.3 Astra project config (Prefix / Fixed)
 ├── design.yaml               # Unified project / PDK / target / CI config (Prefix schema)
 ├── pdk/                      # Official TR-1um PDK (Git Submodule) + adapter profile
 │   ├── README.md             # TR-1um PDK policy & Git Submodule guide
@@ -74,7 +76,7 @@ TR-1um_MPW_template_2027/
 | Item | Policy |
 | :--- | :--- |
 | Folder structure | **Prefix (Fixed)** |
-| `GEMINI.md` / `CLAUDE.md` / `AGENTS.md` | **Prefix (Fixed)** |
+| `GEMINI.md` / `CLAUDE.md` / `AGENTS.md` / `.codex/` | **Prefix (Fixed)** |
 | `design.yaml` | **Prefix (Schema Fixed)** |
 | `.github/` | **Prefix (Fixed)** |
 | `output/` | **Prefix (GCP / CI Controlled)** |
@@ -129,9 +131,17 @@ python3 scripts/package.py
    - [`docs/design-spec.md`](docs/design-spec.md): Write your target functional specification, I/O pinout, and acceptance criteria.
    - [`reference/`](reference/README.md): *(Optional)* Place reference papers, datasheets, block diagrams, protocol specs, or golden test vectors.
 
-### 3.2 Prompting Gemini / Antigravity (Pattern A / B / C)
+### 3.2 Prompting Gemini / Antigravity / Claude Code / Codex (Pattern A / B / C)
 
-Because Gemini / Antigravity / Claude Code automatically loads [`AGENTS.md`](AGENTS.md), [`GEMINI.md`](GEMINI.md), or [`CLAUDE.md`](CLAUDE.md) (and `.agents/skills/` / `.claude/skills`), you do **not** need to repeat EDA pipeline steps, DRC/LVS rules, or governance constraints in your prompt.
+Because Gemini / Antigravity / Claude Code / OpenAI Codex (`gpt-6.3-astra`) automatically loads [`AGENTS.md`](AGENTS.md), [`GEMINI.md`](GEMINI.md), [`CLAUDE.md`](CLAUDE.md), or [`.codex/config.toml`](.codex/config.toml) along with `.agents/skills/` (`.claude/skills`), you do **not** need to repeat EDA pipeline steps, DRC/LVS rules, or governance constraints in your prompt.
+
+- **Launching OpenAI Codex (`gpt-6.3-astra`)**:
+  ```bash
+  # Uses .codex/config.toml (model = "gpt-6.3-astra", reasoning effort = "high"), AGENTS.md, and .agents/skills/
+  codex
+  # Or enable persistent reasoning for long autonomous sign-off & PPA loops:
+  codex -m gpt-6.3-astra -c model_reasoning_effort=persistent
+  ```
 
 - **Pattern A — Implement & Sign Off from `docs/design-spec.md` (Standard)**:
   > Using `docs/design-spec.md` and the materials in `reference/`, implement `rtl/top.v`, `constraints/pin_order.cfg`, `constraints/timing.sdc`, and `verification/testbench/tb_top.v` for the active PDK, then run `flow/run_all.sh` and iterate until all sign-off gates (RTL/GL Sim, P&R, Precheck, DRC, LVS, STA) PASS.
