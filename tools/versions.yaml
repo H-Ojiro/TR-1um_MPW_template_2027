@@ -26,8 +26,8 @@ pdk:
   canonical_repo: "https://github.com/OpenSUSI/TR-1um.git"
   repo: "https://github.com/OpenSUSI/TR-1um.git"
   branch: "main"
-  tag: "v2.2701.0"
-  commit: "8b6256e69ba39d26ac042ab1aa810c9955b7ce84"
+  tag: "v2.2701.1"
+  commit: "79d27a16af76cb7105583babac93e848db430d0b"
   profile: "pdk/profiles/tr1um.yaml"
 
 skills:

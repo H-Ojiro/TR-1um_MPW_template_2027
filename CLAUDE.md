@@ -29,7 +29,7 @@
    - `verification/testbench/*.v`
    - `custom/*` (when `design.mode == "custom"` — full-custom, analog, or hard-macro / SRAM integration with official `OSS_FRAME*`)
    - Values inside `design.yaml` (including optional `design.floorplan` overrides; never delete required schema keys or weaken `signoff.*` flags)
-   - Never modify `flow/`, `scripts/`, `pdk/`, `.github/`, `tools/versions.yaml`, `.agents/`, `.claude/`, `AGENTS.md`, `GEMINI.md`, or `CLAUDE.md` during a chip design run.
+   - Never modify `flow/`, `scripts/`, `pdk/`, `.github/`, `tools/versions.yaml`, `.agents/`, `.claude/`, `.codex/`, `AGENTS.md`, `GEMINI.md`, or `CLAUDE.md` during a chip design run.
 
 ---
 

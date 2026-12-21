@@ -4,7 +4,7 @@ Use this directory when running **`TR-1um_MPW_template_2027`** in **`design.mode
 
 ## 1. Frame Compatibility Rule (Required for Aggregation Site)
 
-Your full-chip GDSII MUST instantiate one of the official TR-1um padframes from the mounted PDK submodule (`pdk/tr1um/libs.tech/klayout/libraries/TR-1um_frame_25x25.gds`):
+Your full-chip GDSII MUST instantiate one of the official TR-1um padframes from the mounted PDK submodule (`pdk/tr1um/libs.tech/klayout/tr1um-libraries/TR-1um_frame_25x25.gds`):
 - `OSS_FRAME` / `OSS_FRAME_GIO` / `OSS_FRAME_TEG`
 - Single top cell matching `design.top_cell` (`tr_1um_<project_id>`)
 - Die size `2500 um x 2500 um`, DBU `0.001 um`, `FILL1 = 0`

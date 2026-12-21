@@ -8,8 +8,8 @@ This guide explains how designers collaborate with **Gemini / Antigravity** (or 
 
 1. **Create Your Design Repo from the Template**: Start from `OpenSUSI/TR-1um_MPW_template_2027` (`git clone --recurse-submodules`).
 2. **Author Your Specification & Reference Materials**: Describe your chip's architecture, 14-signal I/O pinout (`OSS_FRAME_GIO`), and PPA goals in [`docs/design-spec.md`](design-spec.md), place supporting datasheets/papers/diagrams in [`reference/`](../reference/README.md), and update project metadata in [`design.yaml`](../design.yaml).
-3. **Collaborate with Gemini / Antigravity / Claude Code**:
-   - The agent automatically reads `AGENTS.md`, `GEMINI.md`, or `CLAUDE.md`, along with `tools/versions.yaml`, `.agents/skills/*/SKILL.md` (also linked at `.claude/skills`), `design.yaml`, `pdk/profiles/tr1um.yaml`, `docs/design-spec.md`, and `reference/`.
+3. **Collaborate with Gemini / Antigravity / Claude Code / OpenAI Codex (`gpt-6.3-astra`)**:
+   - The agent automatically reads `AGENTS.md`, `GEMINI.md`, `CLAUDE.md`, or `.codex/config.toml`, along with `tools/versions.yaml`, `.agents/skills/*/SKILL.md` (also linked at `.claude/skills`), `design.yaml`, `pdk/profiles/tr1um.yaml`, `docs/design-spec.md`, and `reference/`.
    - It generates/refines `rtl/top.v`, `constraints/timing.sdc`, `constraints/pin_order.cfg`, and `verification/testbench/tb_top.v`.
 4. **Run the Deterministic TR-1um EDA Pipeline (Locally, in Docker, or via GitHub Actions)**:
    ```bash
@@ -97,3 +97,26 @@ for attempt in range(1, MAX_ITERS + 1):
 ```
 
 For parallel PPA exploration (e.g., comparing pipeline depths or `design.floorplan` row settings), combine `parallel(..., workspace="branch")` with deterministic Python ranking over each branch's `output/reports/summary.json` (`stdcell_count`, `utilization_pct`, `sta_wns_ns`, `est_fmax_mhz`).
+
+---
+
+## 5. Using OpenAI Codex (`gpt-6.3-astra`)
+
+`TR-1um_MPW_template_2027` works natively with **OpenAI Codex CLI / App** powered by **GPT-6.3 Astra** (`gpt-6.3-astra`):
+
+- **Automatic Context & Skills Discovery**:
+  - [`AGENTS.md`](../AGENTS.md) — loaded automatically as the common chip-design contract and governance boundary.
+  - [`.agents/skills/*/SKILL.md`](../.agents/skills/) — loaded on-demand as native Agent Skills (`pdk-tr1um`, `iverilog`, `yosys`, `openroad`, `klayout`, `shuttle-signoff`, `xls`).
+  - [`.codex/config.toml`](../.codex/config.toml) — pins `model = "gpt-6.3-astra"` and `model_reasoning_effort = "high"` for trusted workspaces.
+- **Recommended CLI Invocations**:
+  ```bash
+  # Standard interactive design session
+  codex
+
+  # Explicit model selection (lowercase model ID)
+  codex -m gpt-6.3-astra
+
+  # Long-running autonomous RTL-to-GDSII sign-off & PPA optimization
+  codex -m gpt-6.3-astra -c model_reasoning_effort=persistent
+  ```
+- **Verification**: Just like Antigravity and Claude Code, Codex runs `bash flow/run_all.sh` (or `docker run --rm --platform linux/amd64 -v "$PWD:/work" ghcr.io/opensusi/opensusi-eda:v0.5.0 bash flow/run_all.sh` when local EDA tools are not installed) and checks `output/reports/summary.json` until all required gates PASS.
